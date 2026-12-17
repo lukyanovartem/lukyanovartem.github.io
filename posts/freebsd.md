@@ -161,22 +161,23 @@ pkg clean
 ```
 ### Обновление на новый релиз
 ```sh
-freebsd-update -r 15.1-RELEASE upgrade
-freebsd-update install
-rm -r /var/db/freebsd-update/*
-```
-После обновления на мажорный релиз
-```sh
-pkg-static upgrade -f
+pkg -oABI=FreeBSD:15:$$$$(uname -p) -oOSVERSION=1502000 upgrade -r FreeBSD-base
+pkg upgrade -r FreeBSD-ports-kmods
+# тут надо смотреть на архитектуру
+cp /boot/loader.efi /boot/efi/efi/boot/bootaa64.efi
+pkg upgrade -r FreeBSD-ports
 ```
 
 ## Для Raspberry Pi 3
 ### Поддержка звука
-Поддержки звука ещё нет в 15.1 релизе. Пока можно пропатчить и пересобрать ядро
+Поддержки звука ещё нет в релизе 15.2. Пока можно пропатчить и пересобрать ядро
 ```sh
-git clone https://git.FreeBSD.org/src.git -b release/15.1.0 /usr/src
+git clone https://git.FreeBSD.org/src.git -b release/15.2.0 /usr/src
 cd /usr/src
-git cherry-pick 1d100747d747 70e73c43a472 df764dd133ec 8b43286fc3ba aa6b871ea77e
+git cherry-pick 1d100747d747 70e73c43a472
+git revert --no-edit de60db7469f0
+git cherry-pick df764dd133ec 95c04b25323d 8b43286fc3ba aa6b871ea77e
+pkg delete FreeBSD-kernel-generic
 make -j4 kernel
 ```
 ### Уменьшить износ SD  
