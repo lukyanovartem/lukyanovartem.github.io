@@ -159,6 +159,16 @@ pkg prime-list
 pkg autoremove
 pkg clean
 ```
+```diff
+--- /tmp/pkg.conf	2026-12-18 09:31:29.216298000 +0300
++++ /usr/local/etc/pkg.conf	2026-12-18 09:33:00.225889000 +0300
+@@ -88,4 +88,4 @@ ALIAS {
+     unmaintained = "query -e '%m = \"ports@FreeBSD.org\"' '%o (%w)'";
+     runmaintained = "rquery -e '%m = \"ports@FreeBSD.org\"' '%o (%w)'";
+ }
+-BACKUP_LIBRARIES=yes
++#BACKUP_LIBRARIES=yes
+```
 ### Обновление на новый релиз
 ```sh
 pkg -oABI=FreeBSD:15:$$$$(uname -p) -oOSVERSION=1502000 upgrade -r FreeBSD-base
