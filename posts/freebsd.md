@@ -157,7 +157,7 @@ pkg prime-list
 Удаление неиспользуемых пакетов
 ```sh
 pkg autoremove
-pkg clean
+pkg clean -a
 ```
 ```diff
 --- /tmp/pkg.conf	2026-12-18 09:31:29.216298000 +0300
