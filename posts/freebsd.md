@@ -170,6 +170,7 @@ pkg clean -a
 +#BACKUP_LIBRARIES=yes
 ```
 ### Обновление на новый релиз
+[Скрипт](https://github.com/FreeBSDFoundation/pkgbasify) для конвертации системы с freebsd-update в pkgbase
 ```sh
 pkg -oABI=FreeBSD:15:$$$$(uname -p) -oOSVERSION=1502000 upgrade -r FreeBSD-base
 pkg upgrade -r FreeBSD-ports-kmods
