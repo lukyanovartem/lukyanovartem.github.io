@@ -41,7 +41,7 @@
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a> # Seconds between synchronisations (60 .. 604800).</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a> Interval=3600</span></code></pre></div>
 <h3 id="ssh-сервер">SSH сервер</h3>
-<p>Авторизация только под пользователем root</p>
+<p>Авторизация только под пользователем root. sftp недоступен, но можно использовать scp</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode diff"><code class="sourceCode diff"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">--- sshd	2026-10-12 07:18:38.000000000 +0300</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="dt">+++ ENVARC:AROSTCP/db/services.d/sshd	2026-11-22 10:31:46.715189954 +0300</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">@@ -18,4 +18,4 @@ Path=SYS:System/Network/Services/sshd</span></span>
